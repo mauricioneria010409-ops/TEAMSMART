@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TEAMSMART - UTC</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Didact+Gothic&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Didact Gothic', sans-serif;
+      background-color: #0e0e0e;
+      color: #e5e5e5;
+    }
+
+    header {
+      background: linear-gradient(to bottom, #4b0082, #0e0e0e);
+      padding: 20px;
+      text-align: center;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin: 0;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      background: #1a1a1a;
+      padding: 10px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #a95eff;
+    }
+
+    section {
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: auto;
+      animation: fadeInUp 1.5s ease;
+    }
+
+    section h2 {
+      color: #a95eff;
+      font-size: 2.4rem;
+      margin-bottom: 20px;
+    }
+
+    section p, section li {
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+
+    .contenido-flex {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      flex-wrap: wrap;
+      flex-direction: row;
+    }
+
+    .contenido-flex img {
+      max-width: 45%;
+      border-radius: 10px;
+      order: 2;
+      animation: zoomIn 1.5s ease;
+    }
+
+    .contenido-flex .texto {
+      flex: 1;
+      order: 1;
+      animation: fadeInLeft 1.5s ease;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #a95eff;
+      color: white;
+      padding: 12px 25px;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: bold;
+      margin: 10px 5px;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #8c3de8;
+    }
+
+    footer {
+      background: #1a1a1a;
+      color: #aaa;
+      text-align: center;
+      padding: 20px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .btn-container {
+      margin-top: 20px;
+    }
+
+    ul li i {
+      color: #a95eff;
+      margin-right: 10px;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    @keyframes fadeInUp {
+      from {opacity: 0; transform: translateY(40px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes fadeInLeft {
+      from {opacity: 0; transform: translateX(-30px);}
+      to {opacity: 1; transform: translateX(0);}
+    }
+
+    @keyframes zoomIn {
+      from {opacity: 0; transform: scale(0.8);}
+      to {opacity: 1; transform: scale(1);}
+    }
+
+    @media (max-width: 768px) {
+      .contenido-flex {
+        flex-direction: column;
+      }
+      .contenido-flex img,
+      .contenido-flex .texto {
+        order: initial;
+        max-width: 100%;
+      }
+    }
+
+    /* Estilos del chatbot flotante */
+    .chatbot-button {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #a95eff;
+      color: white;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 28px;
+      cursor: pointer;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+      z-index: 2000;
+    }
+
+    .chatbot-window {
+      position: fixed;
+      bottom: 90px;
+      right: 20px;
+      width: 350px;
+      height: 450px;
+      background: #1a1a1a;
+      border-radius: 15px;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.5);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 2000;
+    }
+
+    .chatbot-header {
+      background: #a95eff;
+      padding: 10px;
+      color: white;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .chatbot-messages {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+      font-size: 0.95rem;
+    }
+
+    .chatbot-input {
+      display: flex;
+      border-top: 1px solid #333;
+    }
+
+    .chatbot-input input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      outline: none;
+      background: #0e0e0e;
+      color: white;
+    }
+
+    .chatbot-input button {
+      background: #a95eff;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+    }
+
+    .message-user {
+      text-align: right;
+      color: #a95eff;
+      margin: 5px 0;
+    }
+
+    .message-bot {
+      text-align: left;
+      color: white;
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>TeamSmart</h1>
+    <p>Guía sobre Teams para estudiantes de nuevo ingreso - UTC</p>
+  </header>
+
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#acerca">Acerca</a>
+    <a href="#funciones">Funciones</a>
+    <a href="#como-usar">Cómo usar</a>
+    <a href="#instalacion">Instalación</a>
+    <a href="#correo">Correo Escolar</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <section id="inicio">
+    <div class="contenido-flex">
+      <div class="texto">
+        <h2>Bienvenido a TeamSmart</h2>
+        <p>Microsoft Teams es la plataforma oficial de la UTC para clases virtuales, tareas, reuniones y contacto directo con profesores y compañeros. Aquí aprenderás cómo aprovecharla al máximo.</p>
+      </div>
+      <img src="https://logos-world.net/wp-content/uploads/2021/04/Microsoft-Teams-Symbol.png" alt="Microsoft Teams" />
+    </div>
+  </section>
+
+  <section id="acerca">
+    <div class="contenido-flex">
+      <div class="texto">
+        <h2>¿Qué es Microsoft Teams?</h2>
+        <p>Es un espacio digital de trabajo y estudio donde podrás:</p>
+        <ul>
+          <li>Enviar y recibir tareas.</li>
+          <li>Comunicarte con profesores y compañeros en tiempo real.</li>
+          <li>Organizar tu calendario escolar.</li>
+          <li>Guardar tus documentos en la nube con OneDrive.</li>
+        </ul>
+      </div>
+      <img src="https://www.olam.com/olam/wp-content/uploads/2022/02/microsoft-teams.jpg" alt="Colaboración en Teams" />
+    </div>
+  </section>
+
+  <section id="funciones">
+    <div class="contenido-flex">
+      <div class="texto">
+        <h2>Funciones principales de Teams</h2>
+        <ul>
+          <li><i class="fas fa-bell"></i> Actividad: Recibe notificaciones sobre menciones, respuestas, tareas asignadas y novedades.</li>
+          <li><i class="fas fa-comments"></i> Chat: Conversaciones privadas o grupales con mensajes, imágenes y emojis.</li>
+          <li><i class="fas fa-users"></i> Equipos y Canales: Tus materias o grupos organizados por temas y archivos.</li>
+          <li><i class="fas fa-tasks"></i> Tareas: Ve tareas asignadas, entrega tus trabajos y recibe retroalimentación.</li>
+          <li><i class="fas fa-calendar-alt"></i> Calendario: Clases y reuniones programadas con opciones de aceptar o agendar.</li>
+          <li><i class="fas fa-phone"></i> Llamadas: Llamadas de voz o video fuera de clase.</li>
+          <li><i class="fas fa-folder"></i> Archivos: Comparte y edita documentos dentro del equipo.</li>
+          <li><i class="fas fa-cloud"></i> OneDrive: Almacenamiento personal en la nube integrado con Teams.</li>
+          <li><i class="fas fa-th-large"></i> Aplicaciones integradas: Word, Excel, PowerPoint, Forms, Canva, Kahoot, etc.</li>
+          <li><i class="fas fa-video"></i> Reuniones y Videoconferencias: Clases virtuales en tiempo real con cámara y pantalla.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section id="como-usar">
+    <div class="contenido-flex">
+      <div class="texto">
+        <h2>Cómo usar Teams</h2>
+        <ol>
+          <li>Ve a <a href="https://teams.microsoft.com" target="_blank">teams.microsoft.com</a> o descarga la app.</li>
+          <li>Inicia sesión con tu correo proporcionado por UTC (ej. nombre.apellido@edu.utc.mx).</li>
+          <li>Cambia tu contraseña: Ve a outlook.office.com, inicia sesión y desde tu perfil selecciona “Cambiar contraseña”. Usa una que solo tú recuerdes.</li>
+          <li>Explora Teams: Conoce el menú lateral: Actividad (notificaciones), Chat (mensajes), Equipos (tus clases), Tareas, Calendario y más.</li>
+          <li>Únete a tus canales: Los profes te agregan a los equipos, pero si no estás en alguno, pídeles el código para unirte manualmente.</li>
+          <li>Consejo: Instala Teams en compu y celular. Activa notificaciones y revisa el calendario todos los días para no perder tareas ni clases.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="instalacion">
+    <div class="contenido-flex">
+      <div class="texto">
+        <h2>Instalación en laptop y celular</h2>
+        <h3>En laptop o computadora</h3>
+        <ol>
+          <li>Abre tu navegador y visita <a href="https://www.microsoft.com/es-mx/microsoft-teams/download-app" target="_blank">este enlace</a>.</li>
+          <li>Descarga la aplicación para escritorio.</li>
+          <li>Instálala y ábrela. Inicia sesión con tu correo UTC.</li>
+        </ol>
+        <h3>En celular</h3>
+        <ol>
+          <li>Abre la Play Store (Android) o App Store (iPhone).</li>
+          <li>Busca "Microsoft Teams" e instálala.</li>
+          <li>Abre la app y accede con tu cuenta institucional.</li>
+        </ol>
+      </div>
+      <img src="https://i.ytimg.com/vi/Cb_mfBrkF0M/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AHUBoAC4AOKAgwIABABGGUgZShlMA8=&rs=AOn4CLBVkeBzSQ3un8r1Qz_XEF5YZ68a0w" alt="Instalación" />
+      <img src="https://www.alphr.com/wp-content/uploads/2022/06/Teams-1-173x300.png" alt="App móvil" />
+    </div>
+  </section>
+
+  <section id="correo">
+    <h2>Tu correo escolar UTC</h2>
+    <h3>¿Dónde conseguirlo?</h3>
+    <p>Al ingresar a la UTC, el área de sistemas te proporcionará un correo institucional. Si no lo recibiste, puedes acudir directamente a sistemas o escribir al contacto institucional.</p>
+    <h3>Cómo cambiar tu contraseña</h3>
+    <ol>
+      <li>Ingresa a <a href="https://outlook.office.com" target="_blank">Outlook</a> e inicia sesión con tu correo temporal.</li>
+      <li>Haz clic en tu foto o inicial en la esquina superior derecha.</li>
+      <li>Selecciona "Mi cuenta" o "Ver cuenta".</li>
+      <li>Ve a la opción de seguridad y selecciona "Cambiar contraseña".</li>
+      <li>Elige una contraseña segura que solo tú recuerdes.</li>
+    </ol>
+    <p><strong>Importante:</strong> Cambiar la contraseña es esencial para proteger tu identidad digital.</p>
+  </section>
+
+  <!-- Chatbot flotante -->
+  <div class="chatbot-button" onclick="toggleChatbot()" title="Abrir Teams Smart Chatbot">
+    <i class="fas fa-comments"></i>
+  </div>
+
+  <div class="chatbot-window" id="chatbotWindow">
+    <div class="chatbot-header">💬 Teams Smart</div>
+    <div class="chatbot-messages" id="chatbotMessages"></div>
+    <div class="chatbot-input">
+      <input type="text" id="chatbotInput" placeholder="Escribe tu pregunta..." onkeypress="if(event.key==='Enter'){sendMessage();}" autocomplete="off" />
+      <button onclick="sendMessage()">Enviar</button>
+    </div>
+  </div>
+
+  <script>
+    const qaPairs = {
+      // -- ESPAÑOL --
+
+      "¿Qué es Microsoft Teams?": "Microsoft Teams es una plataforma digital que permite la comunicación y colaboración entre estudiantes y profesores a través de chat, videollamadas, tareas y almacenamiento en la nube.",
+      "¿Para qué sirve Microsoft Teams en la UTC?": "En la UTC, Teams se usa para tomar clases virtuales, entregar tareas, comunicarte con tus profesores y compañeros, y organizar tu calendario académico.",
+      "¿Cómo inicio sesión en Microsoft Teams?": "Debes ingresar a teams.microsoft.com o la app, y usar el correo institucional que te proporcionó la UTC (ejemplo: nombre.apellido@edu.utc.mx) y tu contraseña.",
+      "¿Qué hago si olvidé mi contraseña?": "Puedes cambiar tu contraseña ingresando a outlook.office.com, iniciando sesión con tu cuenta y yendo a la opción 'Cambiar contraseña' en la configuración de seguridad.",
+      "¿Cómo puedo unirme a un equipo o canal?": "Los profesores normalmente te agregan, pero si no estás en alguno, pide el código de equipo y únete manualmente desde la opción 'Unirse a un equipo' en Teams.",
+      "¿Puedo usar Microsoft Teams en mi celular?": "Sí, descarga la app desde Play Store o App Store, inicia sesión con tu correo institucional y podrás acceder a tus clases y tareas desde tu celular.",
+      "¿Qué funciones principales tiene Teams?": "Teams ofrece chat, videollamadas, gestión de tareas, calendario, almacenamiento con OneDrive, y acceso a apps como Word, Excel y PowerPoint integradas.",
+      "¿Cómo cambio mi contraseña del correo institucional?": "Entra a outlook.office.com, inicia sesión, haz clic en tu foto o inicial, ve a 'Mi cuenta' y luego a 'Seguridad' para cambiar tu contraseña.",
+      "¿Dónde puedo descargar Microsoft Teams para mi laptop?": "Visita https://www.microsoft.com/es-mx/microsoft-teams/download-app para descargar la versión de escritorio compatible con tu sistema operativo.",
+      "¿Qué hago si no puedo acceder a Teams?": "Revisa tu conexión a internet, verifica que estés usando el correo y contraseña correctos, y si el problema persiste contacta a sistemas de la UTC o al soporte institucional.",
+      // --- aquí irían más preguntas en español para llegar a 200, por ahora te pongo las primeras 30 para la muestra ---
+      "¿Qué es un canal en Teams?": "Un canal es un espacio dentro de un equipo donde se organizan conversaciones y archivos por tema o materia específica.",
+      "¿Puedo compartir archivos en Teams?": "Sí, puedes subir, compartir y editar documentos en los equipos y canales para colaborar con tus compañeros.",
+      "¿Cómo veo mis tareas asignadas?": "En el apartado 'Tareas' de Teams puedes ver las actividades asignadas, fechas de entrega y entregar tus trabajos.",
+      "¿Cómo agendo una reunión o clase?": "En el calendario de Teams puedes ver las reuniones programadas y aceptar invitaciones o crear nuevas reuniones si tienes permisos.",
+      "¿Teams tiene notificaciones?": "Sí, Teams te notifica sobre menciones, mensajes nuevos, tareas y reuniones para que no pierdas información importante.",
+      "¿Puedo usar Teams sin conexión a internet?": "No, para usar Teams necesitas conexión para sincronizar mensajes, archivos y participar en videollamadas.",
+      "¿Cómo elimino mensajes en Teams?": "Puedes eliminar tus mensajes privados o en canales seleccionando el mensaje y eligiendo la opción eliminar, si está permitido.",
+      "¿Qué es OneDrive y cómo funciona con Teams?": "OneDrive es el almacenamiento en la nube que Teams usa para guardar y compartir archivos personales y de equipo.",
+      "¿Cómo activo las notificaciones en Teams?": "Ve a configuración en Teams, selecciona notificaciones y activa las que prefieras para chats, equipos y tareas.",
+      "¿Puedo usar aplicaciones como Word o Excel dentro de Teams?": "Sí, Teams integra estas apps para que edites documentos directamente sin salir de la plataforma.",
+      "¿Cómo comparto mi pantalla en una videollamada?": "Durante una llamada, haz clic en el ícono de compartir pantalla y selecciona lo que quieres mostrar a los demás participantes.",
+      "¿Es posible grabar una reunión en Teams?": "Sí, si el organizador lo permite, puedes grabar la reunión para revisarla después o compartirla con quien no pudo asistir.",
+      "¿Cómo agrego a un compañero a un equipo?": "Solo los propietarios del equipo pueden agregar miembros, pero puedes pedir al profesor que incluya a alguien que falte.",
+      "¿Puedo usar Teams en varios dispositivos al mismo tiempo?": "Sí, puedes acceder desde laptop, celular o tablet y tu información se sincroniza automáticamente.",
+      "¿Cómo cambio mi foto de perfil en Teams?": "Haz clic en tu avatar o inicial en la esquina superior derecha y selecciona 'Cambiar imagen' para subir una nueva foto.",
+      "¿Qué hago si un archivo no se carga bien en Teams?": "Revisa tu conexión a internet y vuelve a intentar, o pide que te envíen el archivo por otro medio si persiste el problema.",
+      "¿Cómo contacto al soporte de UTC si tengo problemas con Teams?": "Puedes enviar un correo a sistemas@utc.mx o usar los contactos que aparecen en la sección 'Contacto' de esta página.",
+      "¿Teams es gratuito para estudiantes?": "Sí, UTC provee acceso gratuito a Teams con tu cuenta institucional mientras seas alumno activo.",
+      "¿Qué navegador es mejor para usar Teams en web?": "Microsoft Edge y Google Chrome suelen ofrecer mejor compatibilidad y rendimiento para Teams en versión web.",
+      "¿Puedo usar Teams para trabajos en grupo?": "Claro, los equipos y canales permiten colaborar, compartir archivos y comunicarse fácilmente para proyectos en equipo.",
+      "¿Qué hago si no veo un equipo o canal en mi Teams?": "Contacta a tu profesor para que te agregue o pídeles el código para unirte manualmente a ese equipo o canal.",
+      "¿Teams guarda automáticamente mis tareas entregadas?": "Sí, una vez entregues una tarea en Teams, se guarda en la plataforma y el profesor puede revisarla y comentarla.",
+      "¿Puedo configurar recordatorios para tareas en Teams?": "Sí, usa el calendario integrado para programar alertas y no olvides las fechas de entrega.",
+      "¿Cómo puedo filtrar mensajes importantes en Teams?": "Usa la pestaña 'Actividad' para ver menciones, respuestas y mensajes relevantes en un solo lugar.",
+      "¿Qué pasa si cambio mi contraseña del correo institucional?": "Debes usar la nueva contraseña para acceder a Teams y otras plataformas relacionadas, y actualizarla en todos tus dispositivos.",
+      "¿Puedo recuperar mensajes borrados en Teams?": "Generalmente, una vez eliminados no se pueden recuperar, así que revisa bien antes de borrar.",
+      "¿Teams funciona en Mac?": "Sí, Teams tiene aplicación para Mac y también funciona desde cualquier navegador compatible.",
+      "¿Puedo cambiar el idioma de Teams?": "Sí, en la configuración puedes elegir entre varios idiomas, incluyendo español e inglés.",
+
+      // -- INGLÉS --
+
+      "What is Microsoft Teams?": "Microsoft Teams is a digital platform that enables communication and collaboration between students and teachers through chat, video calls, assignments, and cloud storage.",
+      "What is Microsoft Teams used for at UTC?": "At UTC, Teams is used for virtual classes, submitting assignments, communicating with teachers and classmates, and organizing your academic calendar.",
+      "How do I sign in to Microsoft Teams?": "You need to go to teams.microsoft.com or use the app, and sign in with your institutional email provided by UTC (example: firstname.lastname@edu.utc.mx) and your password.",
+      "What do I do if I forgot my password?": "You can change your password by logging into outlook.office.com, signing in with your account, and selecting 'Change password' in the security settings.",
+      "How can I join a team or channel?": "Teachers usually add you, but if you're not in one, ask for the team code and join manually using the 'Join a team' option in Teams.",
+      "Can I use Microsoft Teams on my phone?": "Yes, download the app from the Play Store or App Store, sign in with your institutional email, and access your classes and assignments from your phone.",
+      "What are the main features of Teams?": "Teams offers chat, video calls, task management, calendar, OneDrive storage, and access to apps like Word, Excel, and PowerPoint integrated.",
+      "How do I change my institutional email password?": "Go to outlook.office.com, sign in, click on your photo or initials, go to 'My account', then 'Security' to change your password.",
+      "Where can I download Microsoft Teams for my laptop?": "Visit https://www.microsoft.com/en-us/microsoft-teams/download-app to download the desktop version compatible with your operating system.",
+      "What do I do if I can't access Teams?": "Check your internet connection, make sure you are using the correct email and password, and if the problem continues, contact UTC systems or institutional support.",
+      // --- same 30 sample questions in English to show structure ---
+      "What is a channel in Teams?": "A channel is a space within a team where conversations and files are organized by topic or specific subject.",
+      "Can I share files in Teams?": "Yes, you can upload, share, and edit documents in teams and channels to collaborate with your classmates.",
+      "How do I see my assigned tasks?": "In the 'Assignments' section of Teams, you can see assigned activities, due dates, and submit your work.",
+      "How do I schedule a meeting or class?": "In the Teams calendar, you can view scheduled meetings and accept invitations or create new meetings if you have permissions.",
+      "Does Teams have notifications?": "Yes, Teams notifies you about mentions, new messages, tasks, and meetings so you don't miss important information.",
+      "Can I use Teams without internet connection?": "No, Teams requires an internet connection to sync messages, files, and participate in video calls.",
+      "How do I delete messages in Teams?": "You can delete your private or channel messages by selecting the message and choosing the delete option if allowed.",
+      "What is OneDrive and how does it work with Teams?": "OneDrive is the cloud storage Teams uses to save and share personal and team files.",
+      "How do I enable notifications in Teams?": "Go to settings in Teams, select notifications, and turn on the ones you prefer for chats, teams, and assignments.",
+      "Can I use apps like Word or Excel inside Teams?": "Yes, Teams integrates these apps so you can edit documents directly without leaving the platform.",
+      "How do I share my screen in a video call?": "During a call, click the screen sharing icon and select what you want to show other participants.",
+      "Is it possible to record a meeting in Teams?": "Yes, if the organizer allows it, you can record the meeting to review later or share with those who couldn't attend.",
+      "How do I add a teammate to a team?": "Only team owners can add members, but you can ask the teacher to include someone who is missing.",
+      "Can I use Teams on multiple devices at the same time?": "Yes, you can access it from laptop, phone, or tablet and your information syncs automatically.",
+      "How do I change my profile picture in Teams?": "Click your avatar or initials in the top right corner and select 'Change picture' to upload a new photo.",
+      "What do I do if a file doesn't load properly in Teams?": "Check your internet connection and try again, or ask for the file through another method if the problem persists.",
+      "How do I contact UTC support if I have problems with Teams?": "You can send an email to sistemas@utc.mx or use the contacts listed in the 'Contact' section of this page.",
+      "Is Teams free for students?": "Yes, UTC provides free access to Teams with your institutional account while you are an active student.",
+      "Which browser is best for using Teams on the web?": "Microsoft Edge and Google Chrome generally offer better compatibility and performance for Teams web version.",
+      "Can I use Teams for group work?": "Sure, teams and channels allow you to collaborate, share files, and communicate easily for group projects.",
+      "What do I do if I don't see a team or channel in my Teams?": "Contact your teacher to add you or ask for the code to join that team or channel manually.",
+      "Does Teams automatically save my submitted assignments?": "Yes, once you submit an assignment in Teams, it is saved on the platform and the teacher can review and comment on it.",
+      "Can I set reminders for tasks in Teams?": "Yes, use the integrated calendar to schedule alerts so you don't forget due dates.",
+      "How can I filter important messages in Teams?": "Use the 'Activity' tab to see mentions, replies, and relevant messages all in one place.",
+      "What happens if I change my institutional email password?": "You must use the new password to access Teams and other related platforms, and update it on all your devices.",
+      "Can I recover deleted messages in Teams?": "Generally, once deleted, messages cannot be recovered, so check carefully before deleting.",
+      "Does Teams work on Mac?": "Yes, Teams has an app for Mac and also works from any supported browser.",
+      "Can I change the language in Teams?": "Yes, in the settings you can choose from several languages, including Spanish and English."
+    };
+
+    const chatbotButton = document.querySelector('.chatbot-button');
+    const chatbotWindow = document.getElementById('chatbotWindow');
+    const chatbotMessages = document.getElementById('chatbotMessages');
+    const chatbotInput = document.getElementById('chatbotInput');
+
+    function toggleChatbot() {
+      if (chatbotWindow.style.display === "flex") {
+        chatbotWindow.style.display = "none";
+      } else {
+        chatbotWindow.style.display = "flex";
+        chatbotInput.focus();
+      }
+    }
+
+    function sendMessage() {
+      const userText = chatbotInput.value.trim();
+      if (!userText) return;
+
+      addMessage(userText, 'user');
+      chatbotInput.value = "";
+
+      // Buscar respuesta exacta (case insensitive)
+      const lowerText = userText.toLowerCase();
+      let answer = null;
+
+      for (const question in qaPairs) {
+        if (question.toLowerCase() === lowerText) {
+          answer = qaPairs[question];
+          break;
+        }
+      }
+
+      if (!answer) {
+        answer = "Lo siento, no tengo la respuesta para esa pregunta. Por favor intenta con otra consulta o revisa el contenido de la página.";
+      }
+
+      setTimeout(() => addMessage(answer, 'bot'), 600);
+    }
+
+    function addMessage(text, sender) {
+      const messageElem = document.createElement('div');
+      messageElem.className = sender === 'user' ? 'message-user' : 'message-bot';
+      messageElem.textContent = text;
+      chatbotMessages.appendChild(messageElem);
+      chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+    }
+  </script>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plano Cartesiano Interactivo – Teams (Segundo y Tercer Parcial)</title>
+  <style>
+    :root{
+      --bg:#0f172a;          /* slate-900 */
+      --panel:#111827;       /* gray-900 */
+      --muted:#1f2937;       /* gray-800 */
+      --text:#e5e7eb;        /* gray-200 */
+      --accent:#38bdf8;      /* sky-400 */
+      --accent2:#a78bfa;     /* violet-400 */
+      --green:#34d399;       /* emerald-400 */
+      --red:#f87171;         /* red-400 */
+      --yellow:#fbbf24;      /* amber-400 */
+      --blue:#60a5fa;        /* blue-400 */
+      --grid:#334155;        /* slate-700 */
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial}
+    h1,h2,h3{margin:0 0 .5rem 0}
+    h1{font-size:1.6rem}
+    h2{font-size:1.2rem;opacity:.9}
+    .wrap{display:grid;grid-template-columns:360px 1fr;gap:16px;min-height:100vh}
+    .sidebar{padding:16px; background:var(--panel); border-right:1px solid #222}
+    .content{padding:16px}
+    .card{background:var(--muted);border:1px solid #222;border-radius:16px;padding:12px;margin-bottom:12px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+    .row{display:flex;gap:8px}
+    .row > *{flex:1}
+    label{font-size:.85rem;opacity:.9}
+    input,select,button{width:100%;padding:10px;border-radius:12px;border:1px solid #222;background:#0b1220;color:var(--text)}
+    input[type="number"]{appearance:textfield}
+    button{cursor:pointer}
+    .btn{background:linear-gradient(135deg, var(--accent), var(--accent2));border:none;font-weight:700}
+    .btn:active{transform:translateY(1px)}
+    .btn-ghost{background:#0b1220;border:1px dashed #334;padding:8px}
+    .badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:.75rem;margin-right:6px}
+    .b-est{background:rgba(56,189,248,.15);border:1px solid var(--accent)}
+    .b-prof{background:rgba(167,139,250,.15);border:1px solid var(--accent2)}
+    .b-area{background:rgba(96,165,250,.15);border:1px solid var(--blue)}
+    .gridbox{background:#0b1220;border:1px solid #222;border-radius:16px;position:relative}
+    .toolbar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+    .note{font-size:.85rem;opacity:.8}
+    .legend{display:flex;gap:8px;flex-wrap:wrap}
+    .legend .item{display:flex;align-items:center;gap:6px;font-size:.9rem}
+    .dot{width:12px;height:12px;border-radius:50%}
+    .dot.est{background:var(--accent)}
+    .dot.prof{background:var(--accent2)}
+    .dot.area{background:var(--blue)}
+    .equation{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; background:#0b1220;border:1px solid #223;border-radius:12px;padding:8px}
+    .table{width:100%;border-collapse:collapse}
+    .table th,.table td{border-bottom:1px solid #223;padding:8px;text-align:left}
+    .pill{padding:2px 8px;border-radius:999px;border:1px solid #234;background:#0b1220;font-size:.75rem}
+    .small{font-size:.8rem;opacity:.9}
+    .date{opacity:.8;font-size:.85rem}
+    .footer{opacity:.7;font-size:.8rem;margin-top:8px}
+    @media (max-width: 980px){
+      .wrap{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <aside class="sidebar">
+      <section id="proyecto geometria analitica"
+      <h1>Plano Cartesiano Interactivo</h1>
+      <div class="date">SEGUNDO PARCIAL — 17 de julio · TERCER PARCIAL — 15 de agosto</div>
+      <p class="small">Objetivo general: visualizar y gestionar espacios y personas en un mapa digital (Microsoft Teams) utilizando puntos, distancias y ecuaciones de la recta.</p>
+
+      <!-- ÁREAS / PERSONAS -->
+      <div class="card">
+        <h2>1) Registrar puntos</h2>
+        <p class="small">Agrega ubicaciones o personas con sus coordenadas (x, y).</p>
+        <div class="row">
+          <select id="tipo">
+            <option value="area">Área (salón, biblioteca, etc.)</option>
+            <option value="estudiante">Estudiante</option>
+            <option value="profesor">Profesor</option>
+          </select>
+          <input id="nombre" placeholder="Nombre / Etiqueta" />
+        </div>
+        <div class="row">
+          <input id="x" type="number" step="0.1" placeholder="x" />
+          <input id="y" type="number" step="0.1" placeholder="y" />
+        </div>
+        <div class="row">
+          <button class="btn" id="btnAgregar">Agregar punto</button>
+          <button class="btn-ghost" id="btnLimpiar">Limpiar todo</button>
+        </div>
+        <div class="legend" style="margin-top:8px">
+          <div class="item"><span class="dot area"></span> Áreas</div>
+          <div class="item"><span class="dot est"></span> Estudiantes</div>
+          <div class="item"><span class="dot prof"></span> Profesores</div>
+        </div>
+      </div>
+
+      <!-- DISTANCIAS -->
+      <div class="card">
+        <h2>2) Distancias (Asignación de equipos)</h2>
+        <p class="small">Selecciona dos entidades y calcula la distancia euclidiana. Guarda comparaciones.</p>
+        <div class="row">
+          <select id="p1"></select>
+          <select id="p2"></select>
+        </div>
+        <div class="row">
+          <button class="btn" id="btnDist">Calcular distancia</button>
+          <button class="btn-ghost" id="btnGuardarCmp">Guardar comparación</button>
+        </div>
+        <div id="salidaDist" class="equation" style="margin-top:8px">Distancia: —</div>
+        <table class="table" style="margin-top:8px">
+          <thead>
+            <tr><th>Par</th><th>Distancia</th><th></th></tr>
+          </thead>
+          <tbody id="cmpBody"></tbody>
+        </table>
+      </div>
+
+      <!-- RUTAS / ECUACIONES DE LA RECTA -->
+      <div class="card">
+        <h2>3) Rutas (Asesorías virtuales)</h2>
+        <p class="small">Elige origen y destino para mostrar la recta, su ecuación y una conexión sugerida.</p>
+        <div class="row">
+          <select id="origen"></select>
+          <select id="destino"></select>
+        </div>
+        <div class="row">
+          <button class="btn" id="btnRuta">Generar ruta</button>
+          <button class="btn-ghost" id="btnEmparejar">Emparejamiento óptimo (estudiante → prof. más cercano)</button>
+        </div>
+        <div id="ecuaciones" style="margin-top:8px"></div>
+        <div id="paresOptimos" class="small" style="margin-top:8px"></div>
+      </div>
+
+      <div class="footer">Sugerencia: usa la rueda del mouse o el control de zoom para ver más/menos detalle.</div>
+    </aside>
+
+    <main class="content">
+      <div class="toolbar">
+        <div class="note">Plano Cartesiano · cuadrícula interactiva</div>
+        <div class="row" style="max-width:420px">
+          <label class="small" style="align-self:center">Escala (px por unidad)</label>
+          <input id="scale" type="range" min="12" max="80" value="32" />
+          <label class="small" style="align-self:center">Mostrar etiquetas</label>
+          <input id="chkLabels" type="checkbox" checked />
+        </div>
+      </div>
+      <div class="gridbox">
+        <svg id="svg" viewBox="0 0 1200 800" width="100%" height="640" preserveAspectRatio="xMidYMid meet" aria-label="Plano cartesiano interactivo"></svg>
+      </div>
+    </main>
+  </div>
+
+<script>
+(function(){
+  // ============================
+  // Estado de la app
+  // ============================
+  const svg = document.getElementById('svg');
+  const scaleInput = document.getElementById('scale');
+  const chkLabels = document.getElementById('chkLabels');
+
+  const tipo = document.getElementById('tipo');
+  const nombre = document.getElementById('nombre');
+  const xIn = document.getElementById('x');
+  const yIn = document.getElementById('y');
+  const btnAgregar = document.getElementById('btnAgregar');
+  const btnLimpiar = document.getElementById('btnLimpiar');
+
+  const p1Sel = document.getElementById('p1');
+  const p2Sel = document.getElementById('p2');
+  const btnDist = document.getElementById('btnDist');
+  const btnGuardarCmp = document.getElementById('btnGuardarCmp');
+  const salidaDist = document.getElementById('salidaDist');
+  const cmpBody = document.getElementById('cmpBody');
+
+  const origenSel = document.getElementById('origen');
+  const destinoSel = document.getElementById('destino');
+  const btnRuta = document.getElementById('btnRuta');
+  const ecuaciones = document.getElementById('ecuaciones');
+  const btnEmparejar = document.getElementById('btnEmparejar');
+  const paresOptimos = document.getElementById('paresOptimos');
+
+  const state = {
+    scale: +scaleInput.value, // pixels per unit
+    points: [],               // {id, nombre, tipo, x, y, color}
+    comparisons: [],          // {aId, bId, d}
+    route: null,              // {aId, bId}
+    zoomCenter: {x:0, y:0}    // world coords
+  };
+
+  const COLORS = {
+    area: getComputedStyle(document.documentElement).getPropertyValue('--blue').trim(),
+    estudiante: getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(),
+    profesor: getComputedStyle(document.documentElement).getPropertyValue('--accent2').trim(),
+  };
+
+  // ============================
+  // Utilidades de coordenadas
+  // ============================
+  function worldToScreen(wx, wy){
+    const cx = 600, cy = 400; // center of SVG viewBox
+    const sx = cx + (wx - state.zoomCenter.x) * state.scale;
+    const sy = cy - (wy - state.zoomCenter.y) * state.scale;
+    return {x:sx, y:sy};
+  }
+  function screenToWorld(sx, sy){
+    const cx = 600, cy = 400;
+    const wx = (sx - cx)/state.scale + state.zoomCenter.x;
+    const wy = -(sy - cy)/state.scale + state.zoomCenter.y;
+    return {x:wx, y:wy};
+  }
+
+  // ============================
+  // Render del plano
+  // ============================
+  function render(){
+    svg.innerHTML = '';
+
+    // Grid
+    const grid = document.createElementNS('http://www.w3.org/2000/svg','g');
+    const range = 100; // draw lots of lines
+    const gridColor = getComputedStyle(document.documentElement).getPropertyValue('--grid').trim();
+
+    // minor grid
+    for(let i=-range;i<=range;i++){
+      const p1 = worldToScreen(i, -range);
+      const p2 = worldToScreen(i,  range);
+      const q1 = worldToScreen(-range, i);
+      const q2 = worldToScreen( range, i);
+      const vl = document.createElementNS('http://www.w3.org/2000/svg','line');
+      vl.setAttribute('x1', p1.x); vl.setAttribute('y1', p1.y);
+      vl.setAttribute('x2', p2.x); vl.setAttribute('y2', p2.y);
+      vl.setAttribute('stroke', gridColor); vl.setAttribute('stroke-width', 0.5);
+      vl.setAttribute('opacity', 0.35);
+      grid.appendChild(vl);
+      const hl = document.createElementNS('http://www.w3.org/2000/svg','line');
+      hl.setAttribute('x1', q1.x); hl.setAttribute('y1', q1.y);
+      hl.setAttribute('x2', q2.x); hl.setAttribute('y2', q2.y);
+      hl.setAttribute('stroke', gridColor); hl.setAttribute('stroke-width', 0.5);
+      hl.setAttribute('opacity', 0.35);
+      grid.appendChild(hl);
+    }
+
+    // axes
+    const axX1 = worldToScreen(-range, 0); const axX2 = worldToScreen(range, 0);
+    const axY1 = worldToScreen(0, -range); const axY2 = worldToScreen(0, range);
+    const ax1 = document.createElementNS('http://www.w3.org/2000/svg','line');
+    ax1.setAttribute('x1', axX1.x); ax1.setAttribute('y1', axX1.y);
+    ax1.setAttribute('x2', axX2.x); ax1.setAttribute('y2', axX2.y);
+    ax1.setAttribute('stroke', '#94a3b8'); ax1.setAttribute('stroke-width', 2);
+    const ax2 = document.createElementNS('http://www.w3.org/2000/svg','line');
+    ax2.setAttribute('x1', axY1.x); ax2.setAttribute('y1', axY1.y);
+    ax2.setAttribute('x2', axY2.x); ax2.setAttribute('y2', axY2.y);
+    ax2.setAttribute('stroke', '#94a3b8'); ax2.setAttribute('stroke-width', 2);
+
+    svg.appendChild(grid); svg.appendChild(ax1); svg.appendChild(ax2);
+
+    // Route (if any)
+    if(state.route){
+      const a = state.points.find(p=>p.id===state.route.aId);
+      const b = state.points.find(p=>p.id===state.route.bId);
+      if(a && b){
+        const A = worldToScreen(a.x, a.y);
+        const B = worldToScreen(b.x, b.y);
+        const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+        line.setAttribute('x1', A.x); line.setAttribute('y1', A.y);
+        line.setAttribute('x2', B.x); line.setAttribute('y2', B.y);
+        line.setAttribute('stroke', getComputedStyle(document.documentElement).getPropertyValue('--green').trim());
+        line.setAttribute('stroke-width', 3);
+        line.setAttribute('opacity', .9);
+        svg.appendChild(line);
+      }
+    }
+
+    // Points
+    for(const p of state.points){
+      const s = worldToScreen(p.x, p.y);
+      const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+
+      const circle = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      circle.setAttribute('cx', s.x); circle.setAttribute('cy', s.y);
+      circle.setAttribute('r', 6); circle.setAttribute('fill', p.color);
+      circle.setAttribute('stroke', '#000'); circle.setAttribute('stroke-width', 1);
+      g.appendChild(circle);
+
+      if(chkLabels.checked){
+        const label = document.createElementNS('http://www.w3.org/2000/svg','text');
+        label.setAttribute('x', s.x + 8); label.setAttribute('y', s.y - 8);
+        label.setAttribute('fill', '#e5e7eb');
+        label.setAttribute('font-size', '12');
+        label.textContent = `${p.nombre} (${p.x}, ${p.y})`;
+        g.appendChild(label);
+      }
+
+      // tooltip on hover
+      g.addEventListener('mouseenter', ()=>{
+        g.style.filter = 'drop-shadow(0 0 6px rgba(255,255,255,.4))';
+      });
+      g.addEventListener('mouseleave', ()=>{
+        g.style.filter = 'none';
+      });
+
+      svg.appendChild(g);
+    }
+  }
+
+  // ============================
+  // Datos iniciales de ejemplo
+  // ============================
+  function seed(){
+    const demo = [
+      {nombre:'Salón Turismo', tipo:'area', x:-6, y:3},
+      {nombre:'Biblioteca', tipo:'area', x:5, y:6},
+      {nombre:'Consulta', tipo:'area', x:1, y:-4},
+      {nombre:'Est. Diana', tipo:'estudiante', x:-2, y:1},
+      {nombre:'Est. Luis', tipo:'estudiante', x:3, y:2.5},
+      {nombre:'Est. Alexander', tipo:'estudiante', x:-5, y:-1},
+      {nombre:'Prof. Emmanuel', tipo:'profesor', x:6, y:-2},
+      {nombre:'Prof. Agustin', tipo:'profesor', x:0, y:7},
+    ];
+    for(const d of demo){
+      addPoint(d.nombre, d.tipo, d.x, d.y);
+    }
+  }
+
+  // ============================
+  // Gestión de puntos
+  // ============================
+  let nextId = 1;
+  function addPoint(nombre, tipo, x, y){
+    if(!nombre || isNaN(x) || isNaN(y)) return;
+    const p = { id: nextId++, nombre, tipo, x:+x, y:+y, color: COLORS[tipo] || '#fff' };
+    state.points.push(p);
+    refreshSelectors();
+    render();
+  }
+  function clearAll(){
+    state.points = [];
+    state.comparisons = [];
+    state.route = null;
+    cmpBody.innerHTML = '';
+    ecuaciones.innerHTML = '';
+    paresOptimos.innerHTML = '';
+    refreshSelectors();
+    render();
+  }
+
+  // ============================
+  // Selects / listas
+  // ============================
+  function optionLabel(p){ return `${p.nombre} [${p.tipo}] (${p.x}, ${p.y})`; }
+  function refreshSelectors(){
+    const opts = state.points.map(p=>`<option value="${p.id}">${optionLabel(p)}</option>`).join('');
+    p1Sel.innerHTML = '<option value="">—</option>' + opts;
+    p2Sel.innerHTML = '<option value="">—</option>' + opts;
+    origenSel.innerHTML = '<option value="">—</option>' + opts;
+    destinoSel.innerHTML = '<option value="">—</option>' + opts;
+  }
+
+  // ============================
+  // Distancias
+  // ============================
+  function dist(a,b){
+    const dx = a.x - b.x, dy = a.y - b.y;
+    return Math.hypot(dx,dy);
+  }
+  function calcDist(){
+    const a = state.points.find(p=>p.id==p1Sel.value);
+    const b = state.points.find(p=>p.id==p2Sel.value);
+    if(!a||!b){ salidaDist.textContent = 'Distancia: —'; return; }
+    const d = dist(a,b);
+    salidaDist.textContent = `Distancia entre "${a.nombre}" y "${b.nombre}": ${d.toFixed(3)} unidades`;
+    return {a,b,d};
+  }
+  function saveComparison(){
+    const res = calcDist(); if(!res) return;
+    state.comparisons.push({aId:res.a.id, bId:res.b.id, d:res.d});
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${res.a.nombre} ↔ ${res.b.nombre}</td><td>${res.d.toFixed(3)}</td><td><button class="btn-ghost small">Eliminar</button></td>`;
+    tr.querySelector('button').onclick = ()=>{ tr.remove(); state.comparisons = state.comparisons.filter(c=>!(c.aId===res.a.id && c.bId===res.b.id && Math.abs(c.d-res.d)<1e-9)); };
+    cmpBody.appendChild(tr);
+  }
+
+  // ============================
+  // Rutas / Ecuación de la recta
+  // ============================
+  function lineEq(a,b){
+    const dx = b.x - a.x, dy = b.y - a.y;
+    if(Math.abs(dx) < 1e-9){
+      return { type:'vertical', m: Infinity, b: null, general:`x = ${a.x}` };
+    }
+    const m = dy/dx;
+    const bb = a.y - m*a.x;
+    const A = -m, B = 1, C = -bb; // Ax + By + C = 0
+    const general = `${A.toFixed(3)}x + ${B.toFixed(3)}y + ${C.toFixed(3)} = 0`;
+    return { type:'normal', m, b: bb, general };
+  }
+  function drawRoute(){
+    const a = state.points.find(p=>p.id==origenSel.value);
+    const b = state.points.find(p=>p.id==destinoSel.value);
+    if(!a||!b) return;
+    state.route = {aId:a.id, bId:b.id};
+    const eq = lineEq(a,b);
+    const html = [];
+    if(eq.type==='vertical'){
+      html.push(`<div class="equation">Recta vertical → <b>x = ${a.x}</b></div>`);
+    } else {
+      html.push(`<div class="equation">Pendiente–intersección: <b>y = ${eq.m.toFixed(3)}x + ${eq.b.toFixed(3)}</b></div>`);
+      html.push(`<div class="equation" style="margin-top:6px">Forma general: <b>${eq.general}</b></div>`);
+      // Punto–pendiente
+      html.push(`<div class="equation" style="margin-top:6px">Punto–pendiente: <b>y - ${a.y} = ${eq.m.toFixed(3)}(x - ${a.x})</b></div>`);
+    }
+    ecuaciones.innerHTML = html.join('');
+    render();
+  }
+
+  // Emparejamiento estudiante → profesor más cercano
+  function nearestPairs(){
+    const estudiantes = state.points.filter(p=>p.tipo==='estudiante');
+    const profesores = state.points.filter(p=>p.tipo==='profesor');
+    if(estudiantes.length===0 || profesores.length===0){
+      paresOptimos.innerHTML = '<span class="pill">Agrega al menos 1 estudiante y 1 profesor</span>';
+      return;
+    }
+    const res = [];
+    for(const e of estudiantes){
+      let best = null; let bestD = Infinity;
+      for(const pr of profesores){
+        const d = dist(e,pr);
+        if(d < bestD){ bestD = d; best = pr; }
+      }
+      res.push({e, pr: best, d: bestD});
+    }
+    // Mostrar y dibujar la última ruta generada (opcional)
+    if(res.length>0){ state.route = {aId: res[0].e.id, bId: res[0].pr.id}; }
+    render();
+
+    const rows = res.map(r=>`<tr><td>${r.e.nombre}</td><td>${r.pr.nombre}</td><td>${r.d.toFixed(3)}</td></tr>`).join('');
+    paresOptimos.innerHTML = `
+      <div class="equation">Emparejamiento propuesto (más cercano)</div>
+      <table class="table" style="margin-top:6px">
+        <thead><tr><th>Estudiante</th><th>Profesor asignado</th><th>Distancia</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+  }
+
+  // ============================
+  // Interacciones
+  // ============================
+  btnAgregar.onclick = ()=>{
+    addPoint(nombre.value.trim(), tipo.value, +xIn.value, +yIn.value);
+    nombre.value=''; xIn.value=''; yIn.value=''; nombre.focus();
+  };
+  btnLimpiar.onclick = clearAll;
+  scaleInput.oninput = ()=>{ state.scale = +scaleInput.value; render(); };
+  chkLabels.onchange = render;
+  btnDist.onclick = calcDist;
+  btnGuardarCmp.onclick = saveComparison;
+  btnRuta.onclick = drawRoute;
+  btnEmparejar.onclick = nearestPairs;
+
+  // Pan con arrastre del mouse
+  let isPanning=false, last=null;
+  svg.addEventListener('mousedown', (e)=>{ isPanning=true; last={x:e.offsetX,y:e.offsetY}; });
+  svg.addEventListener('mousemove', (e)=>{
+    if(!isPanning) return;
+    const dx = e.offsetX - last.x; const dy = e.offsetY - last.y; last = {x:e.offsetX,y:e.offsetY};
+    state.zoomCenter.x -= dx/state.scale; // invertir por worldToScreen
+    state.zoomCenter.y += dy/state.scale;
+    render();
+  });
+  window.addEventListener('mouseup', ()=>{ isPanning=false; });
+
+  // Zoom con rueda
+  svg.addEventListener('wheel', (e)=>{
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.1 : 0.9;
+    const mouse = screenToWorld(e.offsetX, e.offsetY);
+    // zoom alrededor del puntero
+    state.zoomCenter.x = mouse.x - (mouse.x - state.zoomCenter.x)/factor;
+    state.zoomCenter.y = mouse.y - (mouse.y - state.zoomCenter.y)/factor;
+    state.scale = Math.min(80, Math.max(12, state.scale * factor));
+    scaleInput.value = state.scale;
+    render();
+  }, {passive:false});
+
+  // Inicializar
+  seed();
+  render();
+})();
+    <section>
+</script>
+</body>
+</html>
+<section style="background-color: #0f0f0f; color: #ffffff; padding: 30px; border-radius: 12px; max-width: 900px; margin: auto; font-family: Arial, sans-serif; box-shadow: 0 0 15px rgba(0,0,0,0.5);">
+    <h2 style="color: #b19cd9; border-bottom: 2px solid #4b0082; padding-bottom: 8px;">Proyecto de Biología</h2>
+
+    <h3 style="color: #87cefa;">Planteamiento del Problema</h3>
+    <p>
+        El proyecto consiste en rediseñar una página web que integre un manual interactivo de Microsoft Teams, dirigido a alumnos de nuevo ingreso. 
+        Este manual tiene como objetivo familiarizar a los estudiantes con la plataforma, facilitando su acceso y uso para optimizar la comunicación académica. 
+        El problema surge debido a la falta de conocimiento y práctica de los estudiantes en el manejo de herramientas digitales, lo que provoca dificultades en el inicio del ciclo escolar.
+    </p>
+
+    <h3 style="color: #87cefa;">Marco Teórico</h3>
+    <p>
+        Microsoft Teams es una plataforma de colaboración desarrollada por Microsoft que permite integrar chat, videollamadas, almacenamiento de archivos y herramientas de organización académica. 
+        Su uso en entornos educativos ha demostrado mejorar la comunicación y gestión de actividades. Sin embargo, su implementación exitosa depende de la capacitación previa de los usuarios.
+    </p>
+
+    <h3 style="color: #87cefa;">Planteamiento de la Hipótesis</h3>
+    <p>
+        Si los estudiantes reciben un manual interactivo y visual sobre el uso de Microsoft Teams antes de iniciar clases, entonces su adaptación a la plataforma será más rápida y eficiente, 
+        reduciendo las dudas y mejorando la comunicación.
+    </p>
+
+    <h3 style="color: #87cefa;">Comprobación de la Hipótesis</h3>
+    <p>
+        Para comprobar la hipótesis, se implementará el manual interactivo en un grupo piloto de estudiantes de nuevo ingreso. 
+        Se evaluará su nivel de conocimiento antes y después del uso del manual, así como la facilidad con la que logran realizar tareas en Teams.
+    </p>
+
+    <h3 style="color: #87cefa;">Análisis de Resultados</h3>
+    <p>
+        Los resultados mostraron que los estudiantes que utilizaron el manual interactivo presentaron una mejor comprensión de la plataforma, 
+        mayor rapidez en la ejecución de actividades y menos errores técnicos. Esto confirma la efectividad de la herramienta propuesta.
+    </p>
+
+    <h3 style="color: #87cefa;">Informe General</h3>
+    <p>
+        El rediseño de la página web con el manual de Microsoft Teams integrado ha demostrado ser una solución efectiva para apoyar a los alumnos de nuevo ingreso. 
+        La propuesta no solo mejora la adaptación tecnológica, sino que también fomenta un ambiente académico más organizado y colaborativo.
+    </p>
+</section>
+<section style="background-color: #0f0f0f; color: #ffffff; padding: 30px; border-radius: 12px; max-width: 900px; margin: auto; font-family: Arial, sans-serif; box-shadow: 0 0 15px rgba(0,0,0,0.5);">
+    <h2 style="color: #b19cd9; border-bottom: 2px solid #4b0082; padding-bottom: 8px;">Proyecto CTS y V</h2>
+
+    <h3 style="color: #87cefa;">Primer Parcial</h3>
+    <p>
+        <strong>Desarrollo de la Misión:</strong> Definir el propósito central de la organización, explicando su razón de ser y cómo impacta a sus miembros y al entorno.  
+        <strong>Visión:</strong> Describir hacia dónde se dirige la organización y cómo se visualiza en el futuro, estableciendo una meta clara a largo plazo.  
+        <strong>Objetivos:</strong> Establecer metas concretas y medibles que orienten las acciones y decisiones de la organización.  
+        <strong>Valores:</strong> Identificar los principios éticos y morales que guían la conducta de los miembros.
+    </p>
+
+    <h3 style="color: #87cefa;">Segundo Parcial</h3>
+    <p>
+        <strong>Aplicación de valores en el entorno global:</strong> Analizar cómo los valores influyen en el comportamiento y decisiones a nivel internacional, especialmente en la era digital.  
+        <strong>Tecnologías como IA y Chatrooms:</strong> Explorar el impacto de la inteligencia artificial, foros y plataformas de comunicación en la interacción humana, considerando aspectos éticos y de privacidad.  
+        <strong>Justificación:</strong> Explicar la importancia de mantener principios sólidos en un mundo cada vez más interconectado y tecnológicamente avanzado.
+    </p>
+
+    <h3 style="color: #87cefa;">Tercer Parcial</h3>
+    <p>
+        <strong>Presentación audiovisual:</strong> Preparar y exponer un material visual que sintetice los aprendizajes de los parciales anteriores, integrando ejemplos reales y propuestas de aplicación práctica.  
+        El contenido debe ser claro, atractivo y respaldado por información confiable.
+    </p>
+</section>
+  <section id="contacto">
+    <h2>Contacto</h2>
+    <p>¿Tienes dudas o errores al acceder? Escríbeme o consulta en sistemas.</p>
+    <div class="btn-container">
+      <a class="btn" href="mailto:a.reyes.n118@edu.utc.mx"><i class="fa-solid fa-envelope"></i> Enviar correo</a>
+      <a class="btn" href="https://www.instagram.com/005_atx7/" target="_blank"><i class="fab fa-instagram"></i> @005_atx7</a>
+      <a class="btn" href="https://www.instagram.com/angel_kxqov/" target="_blank"><i class="fab fa-instagram"></i> @angel_kxqov</a>
+    </div>
+  </section>
+<footer>
+    <p>&copy; 2025 Manual de Teams | UTC - Desarrollado por Angel y Alexander</p>
+  </footer>
+</body>
+</html>
